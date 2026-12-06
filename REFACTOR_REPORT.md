@@ -6,17 +6,15 @@
 归档展示（2024-05 课程作业，MATLAB 脚本 3 个，共 144 行）。
 
 ## 检查级别
-L3：本机没有 MATLAB，也没有 Octave，无法运行或做语法检查。按方案 **不改代码**，本分支只有这份报告。
+L3：本机没有 MATLAB，也没有 Octave，无法运行或做语法检查。2026-12-06 Justin 决定放开 .m 改动，所有 .m 改动都**未在 MATLAB 中验证**，需要在有 MATLAB + m_map 的机器上运行 `DrawSpecialArea.m` 对比效果图。
 
-## 本次自动执行（最多 5 项）
-无。L3 仓库禁止改代码。
+## 已做（每项单独提交）
+1. 重写 README：依赖（MATLAB ≥ R2022a、m_map）、文件说明、运行步骤、`test.mat` 变量与格网、`.bln` 格式。
+2. 补 MIT LICENSE（Qua-Drant，2024），README 注明 m_map 为第三方库、不随仓库分发。
+3. 删掉 `DrawSpecialArea.m` 的 `dbstop if error`。
+4. `read_bln.m` 保留全部边界段（返回 cell），无合法段时报错；`DrawSpecialArea.m` 逐段外扩、取并集裁剪、逐段画轮廓。
+5. `expand_polygon.m` 按有符号面积判断顶点方向，保证总是向外扩（示例 `liuyu_new.bln` 为顺时针，结果不变）。
+6. `DrawSpecialArea.m` 的数据、边界、投影范围、色标改成脚本开头的参数区，默认值与原来一致。
 
-## 高风险仅建议
-1. **没有 LICENSE**：仓库公开但没有许可证，别人在法律上不能复用。是否补、补哪种由 Justin 决定，本次不自动添加。
-2. **`test.mat`（约 69 MB）不能删**：它是 `DrawSpecialArea.m:5` `load('test.mat')` 的唯一输入数据，不是脏文件；不改写历史的话删了也不会让克隆变小。
-3. **外部依赖没写清**：代码依赖 m_map 绘图库（`m_proj`、`m_pcolor`、`m_grid`），README 只提了一句，没有版本和安装方法；`clim` 需要 MATLAB R2022a 及以上。
-4. **`read_bln.m` 只保留最后一段边界**：循环里 `boundaries = data'` 每段都覆盖前一段；文件里没有合法段时返回空 cell `{}`，调用方 `Bound(:,1)` 会报错。多段 .bln 文件结果会不对。
-5. **`DrawSpecialArea.m:2` 的 `dbstop if error`** 是调试设置，会留在用户的 MATLAB 会话里；数据文件名、边界文件名和投影范围都写死在脚本里。
-
-## 建议
-不动代码，建议在 GitHub 上归档（只读展示）。如要继续维护，需先装 MATLAB 和 m_map 才能验证上面第 3–5 项。
+## 不做
+- 改写历史去掉 `test.mat`（约 69 MB）：需要强推，须 Justin 亲自决定。`test.mat` 是脚本唯一输入数据，保留。
