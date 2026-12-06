@@ -1,7 +1,17 @@
 % 函数：扩展多边形
+% buffer_distance 与坐标同单位（经纬度即为「度」）；无论顶点是顺时针还是
+% 逆时针排列，都向多边形外侧扩展。
 function [boux_expanded, bouy_expanded] = expand_polygon(boux, bouy, buffer_distance)
     % 计算多边形顶点数
     num_points = length(boux);
+
+    % 有符号面积（鞋带公式）：> 0 为逆时针，此时左法线指向内侧，需要取反
+    signed_area = sum(boux(:) .* circshift(bouy(:), -1) - circshift(boux(:), -1) .* bouy(:)) / 2;
+    if signed_area > 0
+        outward = -1;
+    else
+        outward = 1;
+    end
     
     % 初始化扩展后的边界坐标
     boux_expanded = zeros(size(boux));
@@ -37,7 +47,7 @@ function [boux_expanded, bouy_expanded] = expand_polygon(boux, bouy, buffer_dist
         dx2 = x_next - x0;
         dy2 = y_next - y0;
         
-        % 法线向量
+        % 左法线向量（顺时针多边形时指向外侧）
         nx1 = -dy1;
         ny1 = dx1;
         nx2 = -dy2;
@@ -52,8 +62,8 @@ function [boux_expanded, bouy_expanded] = expand_polygon(boux, bouy, buffer_dist
         nx = nx / norm_factor;
         ny = ny / norm_factor;
         
-        % 计算扩展后的坐标
-        boux_expanded(i) = x0 + buffer_distance * nx;
-        bouy_expanded(i) = y0 + buffer_distance * ny;
+        % 计算扩展后的坐标（outward 保证朝外）
+        boux_expanded(i) = x0 + outward * buffer_distance * nx;
+        bouy_expanded(i) = y0 + outward * buffer_distance * ny;
     end
 end
