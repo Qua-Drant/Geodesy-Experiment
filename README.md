@@ -27,12 +27,11 @@ A vault help to solve some issues in SYSU Geodesy-Experiment...
 
 1. 下载 m_map，在 MATLAB 中把它加入路径：`addpath('<m_map 所在目录>')`。
 2. 把 MATLAB 当前目录切到本仓库根目录。
-3. 按需修改 `DrawSpecialArea.m`：
-   - 数据：`load('test.mat')` 和 `grid_data = grid_data_grace(:,:,1) * 100;`（取第 1 个月，乘 100 后按 cm 显示）；
-   - 边界：`fpni = 'liuyu_new.bln';`；
-   - 地图范围：`m_proj('Mercator', 'lon', [100 120], 'lat', [16 30]);`；
-   - 标题、色标：`title_string`、`colorbar_value`、`colorbar_unit`；
-   - 外扩距离：`buffer_distance`（度）。
+3. 按需修改 `DrawSpecialArea.m` 开头的参数区：
+   - 数据：`data_file`、`data_var`、`time_index`、`data_scale`（默认取 `test.mat` 中 `grid_data_grace` 的第 1 个月，乘 100 后按 cm 显示），格网坐标 `lon`、`lat`；
+   - 边界：`bln_file`，外扩距离 `buffer_distance`（度）；
+   - 地图范围：`map_lon`、`map_lat`（墨卡托投影）；
+   - 标题、色标：`title_string`、`colorbar_value`、`colorbar_unit`、`color_map`，窗口大小 `figure_position`。
 4. 运行 `DrawSpecialArea`，得到类似上面的效果图。
 
 ## 示例数据 `test.mat`
