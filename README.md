@@ -19,7 +19,7 @@ A vault help to solve some issues in SYSU Geodesy-Experiment...
 |---|---|
 | `DrawSpecialArea.m` | 主脚本：读数据和边界 → 扩边界 → 裁剪格网 → 画图 |
 | `read_bln.m` | 读取 `.bln` 边界文件，返回 1×K cell，每段是 N×2 矩阵 `[经度, 纬度]`；没有合法段时报错 |
-| `expand_polygon.m` | 沿顶点法线方向把多边形外扩 `buffer_distance`（单位：度） |
+| `expand_polygon.m` | 沿顶点法线方向把多边形外扩 `buffer_distance`（单位：度）；顶点顺时针、逆时针排列都向外扩 |
 | `test.mat` | 示例数据（约 69 MB） |
 | `liuyu_new.bln` | 示例边界（5717 个顶点，经度 102°–117°E、纬度 20°–27°N） |
 
