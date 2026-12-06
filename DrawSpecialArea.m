@@ -1,6 +1,3 @@
-% 设置调试模式，如果出错则停止
-dbstop if error
-
 % 加载数据和设置参数
 load('test.mat');
 grid_data = grid_data_grace(:,:,1) * 100;

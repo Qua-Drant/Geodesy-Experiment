@@ -35,8 +35,6 @@ A vault help to solve some issues in SYSU Geodesy-Experiment...
    - 外扩距离：`buffer_distance`（度）。
 4. 运行 `DrawSpecialArea`，得到类似上面的效果图。
 
-注意：`DrawSpecialArea.m` 第 2 行有 `dbstop if error`，运行后会留在当前 MATLAB 会话里（出错即停到断点），不需要时可执行 `dbclear all`。
-
 ## 示例数据 `test.mat`
 
 | 变量 | 尺寸 | 含义 |
