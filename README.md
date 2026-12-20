@@ -68,4 +68,4 @@ Golden Software（Surfer）的边界格式，纯文本：
 
 ## 许可证
 
-本仓库代码以 [MIT License](LICENSE) 发布。m_map 是第三方库，适用其自身的许可条款，不随本仓库分发。
+本仓库代码以源码可见（source-available）协议 [MITNC-1.0（MIT + NO CLAUDE License）](LICENSE) 发布。m_map 是第三方库，适用其自身的许可条款，不随本仓库分发。
