@@ -1,6 +1,6 @@
 # Geodesy-Experiment
 
-A vault help to solve some issues in SYSU Geodesy-Experiment...
+MATLAB scripts that clip global grid data (e.g. GRACE) to a region boundary and map it with m_map.
 
 把全球格网数据（如 GRACE 质量变化）裁剪到 `.bln` 边界围成的区域内，再用 m_map 画成地图。由于格网分辨率（1°）较粗，边界附近会有部分格点溢出或缺失，可以用 `expand_polygon` 把边界向外扩一圈后再裁剪。
 
